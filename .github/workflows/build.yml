@@ -1,0 +1,22 @@
+name: Windows build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare LLVM-MinGW
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'llvm.zip'
+          Invoke-WebRequest 'https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-x86_64.zip' -OutFile $archive
+          if ((Get-FileHash $archive).Hash -ne '3A8A99A53BA23F48E8F9C41214E3170A97AEB1B0B7D9DD2EB4E2C514669A2797') { throw 'Unexpected compiler archive' }
+          tar -xf $archive -C $env:RUNNER_TEMP
+          Join-Path $env:RUNNER_TEMP 'llvm-mingw-20261215-ucrt-x86_64/bin' | Out-File $env:GITHUB_PATH -Append
+      - name: Build x64
+        shell: pwsh
+        run: ./build.ps1
