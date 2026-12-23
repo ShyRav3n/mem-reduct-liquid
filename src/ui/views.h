@@ -82,7 +82,7 @@ bool cachedDashboard() {
   if (!v->layer && FAILED(v->rt->CreateCompatibleRenderTarget(&v->layer)))
     return false;
   auto tenths = [](double bytes) { return lround(bytes * 10 / 1073741824.); };
-  View::DashboardState key{lround(shown.pct() * 30),
+  View::DashboardState key{lround(shown.freePct() * 30),
                            tenths(shown.used),
                            tenths(shown.total - shown.used),
                            tenths(mem.cache),
