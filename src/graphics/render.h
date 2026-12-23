@@ -104,7 +104,8 @@ void label(const S &s, R b, float size, int weight = 400, int align = 0,
     }
   if (!f) {
     if (FAILED(fonts->CreateTextFormat(
-            windowFeatures.font, nullptr, (DWRITE_FONT_WEIGHT)weight,
+            customFont.empty() ? windowFeatures.font : customFont.c_str(),
+            nullptr, (DWRITE_FONT_WEIGHT)weight,
             DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, size, L"",
             &f)))
       return;
