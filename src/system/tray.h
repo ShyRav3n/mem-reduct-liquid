@@ -43,7 +43,7 @@ void icon(bool force = false) {
     int a = pixels[i] & 255;
     int x = min(i % size, size - 1 - i % size),
         y = min(i / size, size - 1 - i / size);
-    bool clear = noBg || x + y < size / 8;
+    bool clear = noBg || x + y < size / 8;}
   SelectObject(dc, original);
   SelectObject(dc, old);
   auto mask = CreateBitmap(size, size, 1, 1, nullptr);
