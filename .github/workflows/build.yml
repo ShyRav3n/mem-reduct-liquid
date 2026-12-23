@@ -1,5 +1,8 @@
 name: Windows build
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -13,10 +16,15 @@ jobs:
         shell: pwsh
         run: |
           $archive = Join-Path $env:RUNNER_TEMP 'llvm.zip'
-          Invoke-WebRequest 'https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-x86_64.zip' -OutFile $archive
+          Invoke-WebRequest 'https://github.com' -OutFile $archive
           if ((Get-FileHash $archive).Hash -ne '3A8A99A53BA23F48E8F9C41214E3170A97AEB1B0B7D9DD2EB4E2C514669A2797') { throw 'Unexpected compiler archive' }
           tar -xf $archive -C $env:RUNNER_TEMP
           Join-Path $env:RUNNER_TEMP 'llvm-mingw-20261215-ucrt-x86_64/bin' | Out-File $env:GITHUB_PATH -Append
       - name: Build x64
         shell: pwsh
         run: ./build.ps1
+      - name: Upload built exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: MemReductLiquid
+          path: build/MemReductLiquid.exe
