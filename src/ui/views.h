@@ -48,9 +48,8 @@ void panel() {
     clean();
   };
   if (!menu) {
-    label(n(lround(mem.pct())) + L"%", box(20, 10, 110, 54), 34, 700, -1);
-    label(gb(mem.used) + L" / " + gb(mem.total), box(95, 14, 164, 50), 15, 550,
-          1);
+    label(n(lround(mem.freePct())) + L"%", box(20, 10, 110, 54), 34, 700, -1);
+    label(gb(mem.total - mem.used) + L" / " + gb(mem.total), box(95, 14, 164, 50), 15, 550, 1);
     chart(box(21, 72, 238, 49));
     capsule(box(40, 140, 200, 36), clear);
     hit(box(16, 187, 190, 40), title, open);
