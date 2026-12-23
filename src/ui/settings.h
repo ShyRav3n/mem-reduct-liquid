@@ -336,6 +336,25 @@ void settings() {
       });
       rect(box(315, y - 37, 20, 20), 7, opt.colors[i]);
     }
+        row(
+        tr(L"Шрифт интерфейса", L"UI Font"),
+        [] {
+          LOGFONTW lf{};
+          wcscpy_s(lf.lfFaceName, customFont.empty() ? windowFeatures.font
+                                                     : customFont.c_str());
+          CHOOSEFONTW cf{sizeof cf};
+          cf.hwndOwner = mainWnd;
+          cf.lpLogFont = &lf;
+          cf.Flags = CF_SCREENFONTS | CF_INITTOLOGFONTSTRUCT;
+          if (ChooseFontW(&cf)) {
+            customFont = lf.lfFaceName;
+            home.release();
+            fly.release();
+            apply();
+          }
+        },
+        customFont.empty() ? windowFeatures.font : customFont);
+
     toggle(tr(L"Прозрачный фон", L"Transparent background"), opt.transparent);
     toggle(tr(L"Менять цвет фона", L"Change background on alert"), opt.bgAlert);
     cycle(tr(L"Шрифт", L"Font"), opt.font, {faces[0], faces[1], faces[2]});
