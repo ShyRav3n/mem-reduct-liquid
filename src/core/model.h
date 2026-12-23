@@ -134,6 +134,12 @@ void config(bool save) {
 #undef FIELD
   for (int i = 0; i < 4; i++)
     item(L"color" + n(i), opt.colors[i], 0, 0xffffff);
+  if (save) {
+    if (read(L"customFont") != customFont && !write(L"customFont", customFont))
+      ok = false;
+  } else {
+    customFont = read(L"customFont");
+  }
   if (ok && (save || complete)) {
     saved = opt;
     savedPath = ini;
