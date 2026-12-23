@@ -23,27 +23,32 @@ void icon(bool force = false) {
     return;
   }
   auto old = SelectObject(dc, bmp);
-  int alert = usedPct >= opt.critical ? 3 : usedPct >= opt.warn ? 2 : 0;
-  bool noBg = opt.transparent && !(alert && opt.bgAlert);
-  double scale = noBg ? (pct == 100 ? .72 : 1.05) : (pct == 100 ? .65 : .92);
-  auto font = CreateFontW(-int(size * scale), 0, 0, 0,
+  auto font = CreateFontW(-int(size * (pct == 100 ? .57 : .83)), 0, 0, 0,
                           opt.weight ? 700 : 500, 0, 0, 0, DEFAULT_CHARSET, 0,
-                          0, ANTIALIASED_QUALITY, 0,
-                          customFont.empty() ? faces[opt.font] : customFont.c_str());
+                          0, ANTIALIASED_QUALITY, 0, customFont.empty() ? faces[opt.font] : customFont.c_str());
   auto original = SelectObject(dc, font);
   SetTextColor(dc, 0xffffff);
   SetBkColor(dc, 0);
-  RECT b{-2, 0, size + 2, size};
-  DrawTextW(dc, n(pct).c_str(), -1, &b,
-            DT_CENTER | DT_VCENTER | DT_SINGLELINE | (noBg ? DT_NOCLIP : 0));
+  RECT b{0, 0, size, size};
+  DrawTextW(dc, n(pct).c_str(), -1, &b, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
   GdiFlush();
+  int alert = usedPct >= opt.critical ? 3 : usedPct >= opt.warn ? 2 : 0;
   DWORD text = opt.colors[alert && !opt.bgAlert ? alert : 0],
         bg = opt.colors[alert && opt.bgAlert ? alert : 1];
-   for (int i = 0; i < size * size; i++) {
+  for (int i = 0; i < size * size; i++) {
     int a = pixels[i] & 255;
     int x = min(i % size, size - 1 - i % size),
         y = min(i / size, size - 1 - i / size);
-    bool clear = noBg || x + y < size / 8;}
+    bool clear =
+        (opt.transparent && !(alert && opt.bgAlert)) || x + y < size / 8;
+    DWORD out = DWORD(clear ? a : 255) << 24;
+    for (int k : {0, 8, 16})
+      out |=
+          (((text >> k & 255) * a + (clear ? 0 : (bg >> k & 255) * (255 - a))) /
+           255)
+          << k;
+    pixels[i] = out;
+  }
   SelectObject(dc, original);
   SelectObject(dc, old);
   auto mask = CreateBitmap(size, size, 1, 1, nullptr);
