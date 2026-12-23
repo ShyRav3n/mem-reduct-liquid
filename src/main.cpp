@@ -134,7 +134,7 @@ void tick() {
   auto now = clockMs();
   from = shown;
   mem = sample();
-  record(now, mem.pct());
+  record(now, mem.freePct());
   if (IsWindowVisible(mainWnd) && page < 0)
     change = now;
   else
