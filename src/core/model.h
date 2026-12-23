@@ -147,6 +147,7 @@ void config(bool save) {
 struct Memory {
   double total, used, cache, commit, maxCommit;
   double pct() const { return total ? used * 100 / total : 0; }
+  double freePct() const { return total ? (total - used) * 100 / total : 0; }
 } mem{}, shown{}, from{};
 Memory sample() {
   MEMORYSTATUSEX m{sizeof m};
