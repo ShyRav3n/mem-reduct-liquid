@@ -6,7 +6,8 @@ int previousPct = -1;
 UINT taskbar;
 const wchar_t *faces[] = {L"Segoe UI", L"Arial", L"Consolas"};
 void icon(bool force = false) {
-  int pct = lround(mem.pct());
+  int pct = lround(mem.freePct());
+  int usedPct = lround(mem.pct());
   if (added && previousPct == pct && !force)
     return;
   previousPct = pct;
@@ -31,7 +32,7 @@ void icon(bool force = false) {
   RECT b{0, 0, size, size};
   DrawTextW(dc, n(pct).c_str(), -1, &b, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
   GdiFlush();
-  int alert = pct >= opt.critical ? 3 : pct >= opt.warn ? 2 : 0;
+  int alert = usedPct >= opt.critical ? 3 : usedPct >= opt.warn ? 2 : 0;
   DWORD text = opt.colors[alert && !opt.bgAlert ? alert : 0],
         bg = opt.colors[alert && opt.bgAlert ? alert : 1];
   for (int i = 0; i < size * size; i++) {
