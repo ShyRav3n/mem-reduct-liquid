@@ -180,14 +180,15 @@ void gauge() {
   arc(108, 17, 1, dark ? 0x9bcaff : 0xffffff, .2);
   arc(116.5, 1, 1, 0xffffff, .6);
   arc(99.5, 1, 1, 0xffffff, .3);
-  double p = shown.pct() / 100;
+  double p = shown.freePct() / 100;
+  double avail = shown.total - shown.used;
   arc(108, 18, p, 0x84eaff, 1);
   arc(108, 16.5, p, 0x00baff, 1);
   for (int i = 0; i < 7; i++)
     arc(107.6, 15 - 2 * i, p, 0x0062f4, .32);
   arc(115, .9, p, 0x92ffff, .6);
-  label(n(lround(shown.pct())) + L"%", box(0, 132, 400, 86), 64, 700);
-  label(gb(shown.used).substr(0, gb(shown.used).size() - 3) +
+  label(n(lround(shown.freePct())) + L"%", box(0, 132, 400, 86), 64, 700);
+  label(gb(avail).substr(0, gb(avail).size() - 3) +
             tr(L" из ", L" of ") +
             gb(shown.total, abs(round(shown.total / 1073741824.) -
                                 shown.total / 1073741824.) < .08
