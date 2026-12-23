@@ -23,7 +23,7 @@ void icon(bool force = false) {
     return;
   }
   auto old = SelectObject(dc, bmp);
-  auto font = CreateFontW(-int(size * (pct == 100 ? .57 : .83)), 0, 0, 0,
+  auto font = CreateFontW(-int(size * (pct == 100 ? .83 : 1.10)), 0, 0, 0,
                           opt.weight ? 700 : 500, 0, 0, 0, DEFAULT_CHARSET, 0,
                           0, ANTIALIASED_QUALITY, 0, customFont.empty() ? faces[opt.font] : customFont.c_str());
   auto original = SelectObject(dc, font);
