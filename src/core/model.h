@@ -33,7 +33,7 @@ U clockMs() { return U(preciseMs()); }
 constexpr auto title = L"Mem Reduct Liquid";
 constexpr auto cls = L"Nowhere.MemReductLiquid.1";
 HWND mainWnd, popup;
-S exe, dir, ini;
+S exe, dir, ini, customFont;
 bool admin, ru, dark, opaque, motion, busy, checking, quitting, cli;
 int page, menu, source, problem;
 U released, resultUntil;
