@@ -354,10 +354,8 @@ void settings() {
           }
         },
         customFont.empty() ? windowFeatures.font : customFont);
-
     toggle(tr(L"Прозрачный фон", L"Transparent background"), opt.transparent);
     toggle(tr(L"Менять цвет фона", L"Change background on alert"), opt.bgAlert);
-    cycle(tr(L"Шрифт", L"Font"), opt.font, {faces[0], faces[1], faces[2]});
     toggle(tr(L"Полужирный", L"Bold"), opt.weight);
     break;
   }
